@@ -2,6 +2,7 @@ import Vue from 'vue'
 import App from './App.vue'
 var CryptoJS = require("crypto-js");
 import "@fontsource/montserrat/300.css";
+import "./assets/settings.css";
 Vue.config.productionTip = false
 
 function ctoji(dec) { //map ascii printable characters to specific emoji faces

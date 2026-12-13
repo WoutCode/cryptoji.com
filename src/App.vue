@@ -77,8 +77,7 @@ export default {
 }
 </script>
 
-<style lang="scss">
-@import "assets/settings.scss";
+<style>
 
 body {
   margin: 20px;
@@ -99,28 +98,28 @@ body {
   user-select: none;
 }
 .c1 {
-  color: $color-primary;
+  color: var(--color-primary);
 }
 .c2 {
-  color: $color-c2;
+  color: var(--color-c2);
 }
 .c3 {
-  color: $color-c3;
+  color: var(--color-c3);
 }
 .c4 {
-  color: $color-c4;
+  color: var(--color-c4);
 }
 .c5 {
-  color: $color-c5;
+  color: var(--color-c5);
 }
 .c6 {
-  color: $color-c6;
+  color: var(--color-c6);
 }
 .c7 {
-  color: $color-c7;
+  color: var(--color-c7);
 }
 .c8 {
-  color: $color-accent;
+  color: var(--color-accent);
 }
 
 #subtitle {
@@ -142,18 +141,18 @@ body {
   user-select: none;
 }
 .btn:hover {
-  color: $color-accent !important;
+  color: var(--color-accent) !important;
 }
 
 .active {
-  color: $color-primary;
+  color: var(--color-primary);
   text-decoration: underline;
 }
 
 input:focus, textarea:focus {
   outline: none;
-  border: 2px solid $color-accent;
-  border-image: linear-gradient(to right, $color-accent 0%, $color-primary 100%);
+  border: 2px solid var(--color-accent);
+  border-image: linear-gradient(to right, var(--color-accent) 0%, var(--color-primary) 100%);
   border-image-slice: 1;
   box-shadow: 2px 2px 0px 0px #c884ff;
   padding: 9px;
@@ -162,7 +161,7 @@ input:focus, textarea:focus {
 textarea, input {
   box-shadow: none;
   -webkit-appearance: none;
-  border: 1px solid $color-c6;
+  border: 1px solid var(--color-c6);
   font-family: 'Montserrat', sans-serif;
   font-weight: 300;
   caret-color: #ce00ce;
@@ -188,7 +187,7 @@ input {
   text-decoration: underline;
   display: inline-block;
   cursor: pointer;
-  color: $color-primary;
+  color: var(--color-primary);
   margin: 20px 32px 0 0;
 }
 
