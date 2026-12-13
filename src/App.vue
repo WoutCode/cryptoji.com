@@ -60,9 +60,7 @@ export default {
       this.sot.ncrypt();
     },
     clear: function() {
-      this.sot.message = '';
-      this.sot.key = '';
-      this.sot.cryptoji = '';
+      this.sot.clear();
     },
     copy: function() {
       this.$refs.cryptoji.select();

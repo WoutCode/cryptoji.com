@@ -135,6 +135,15 @@ var cryptoji = {
     else if (cryptoji.last == 'decrypt') {
       cryptoji.decrypt();
     }
+  },
+  clear: function() {
+    cryptoji.message = '';
+    cryptoji.xmessage = '';
+    cryptoji.key = '';
+    cryptoji.xkey = '';
+    cryptoji.cryptoji = '';
+    cryptoji.xcryptoji = '';
+    cryptoji.last = 'encrypt';
   }
 }
 
