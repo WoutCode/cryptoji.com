@@ -91,9 +91,12 @@ var cryptoji = {
   last: 'encrypt',
   encrypt: function() {
     cryptoji.last = 'encrypt';
+    cryptoji.cryptoji = '';
+    if (!cryptoji.message) {
+      return;
+    }
     var cypher = CryptoJS.AES.encrypt(cryptoji.message, cryptoji.key).toString();
     var sliced = cypher.slice(10);//remove U2FsdGVkX1
-    cryptoji.cryptoji = '';
     for (var i = 0; i < sliced.length; i++) {
       var dec = sliced.codePointAt(i);
       cryptoji.cryptoji = cryptoji.cryptoji + ctoji(dec);
