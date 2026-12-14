@@ -46,7 +46,13 @@ export default {
   data: function() {
     return {
       sot: this.$root.$data,
-      copytext: 'copy'
+      copytext: 'copy',
+      copyTimer: null
+    }
+  },
+  beforeDestroy: function() {
+    if (this.copyTimer) {
+      clearTimeout(this.copyTimer);
     }
   },
   methods: {
@@ -61,15 +67,44 @@ export default {
     },
     clear: function() {
       this.sot.clear();
+      if (this.copyTimer) {
+        clearTimeout(this.copyTimer);
+        this.copyTimer = null;
+      }
+      this.copytext = 'copy';
     },
     copy: function() {
+      if (!this.sot.cryptoji) {
+        return;
+      }
+      var showCopied = function() {
+        this.copytext = 'copied!';
+        if (this.copyTimer) {
+          clearTimeout(this.copyTimer);
+        }
+        this.copyTimer = setTimeout(function() {
+          this.copytext = 'copy';
+          this.copyTimer = null;
+        }.bind(this), 1200);
+      }.bind(this);
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(this.sot.cryptoji).then(showCopied).catch(function() {
+          this.fallbackCopy(showCopied);
+        }.bind(this));
+      } else {
+        this.fallbackCopy(showCopied);
+      }
+    },
+    fallbackCopy: function(onSuccess) {
       this.$refs.cryptoji.select();
-      document.execCommand('copy');
-      this.copytext = 'copied!';
-      setTimeout(function(){
-        this.copytext = 'copy';
-        window.getSelection().removeAllRanges()
-      }.bind(this), 1200);
+      var ok = document.execCommand('copy');
+      if (window.getSelection) {
+        window.getSelection().removeAllRanges();
+      }
+      if (ok) {
+        onSuccess();
+      }
     }
   }
 }
