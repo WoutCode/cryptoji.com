@@ -1,7 +1,7 @@
 # cryptoji.com
 Encrypted Emoji
 
-Cryptoji uses AES-256 to encrypt messages into emoji, known as cryptoji. Only those who possess the secret key can decrypt the cyrptoji.
+Cryptoji uses AES-256 to encrypt messages into emoji, known as cryptoji. Only those who possess the secret key can decrypt the cryptoji.
 
 The secret key is optional, though highly encouraged. If you leave the secret key blank, your message can be read by anyone who has a copy of the cryptoji. The more complex the secret key, the stronger the encryption.
 

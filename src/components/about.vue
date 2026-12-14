@@ -1,6 +1,6 @@
 <template>
   <div>
-    <p>Cryptoji uses AES-256 to encrypt messages into emoji, known as cryptoji.  Only those who possess the secret key can decrypt the cyrptoji.</p>
+    <p>Cryptoji uses AES-256 to encrypt messages into emoji, known as cryptoji.  Only those who possess the secret key can decrypt the cryptoji.</p>
 
     <p>Encryption and decryption take place on your device, and the information you enter is never sent or stored anywhere.</p>
   </div>
