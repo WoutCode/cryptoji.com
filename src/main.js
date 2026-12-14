@@ -86,46 +86,35 @@ function jitoc(dec) {
 
 var cryptoji = {
   message: '',
-  xmessage: '',
   key: '',
-  xkey: '',
   cryptoji: '',
-  xcryptoji: '',
   last: 'encrypt',
   encrypt: function() {
-    if (cryptoji.message != cryptoji.xmessage || cryptoji.key != cryptoji.xkey) {
-      cryptoji.last = 'encrypt'
-      cryptoji.xmessage = cryptoji.message;
-      cryptoji.xkey = cryptoji.key;
-      var cypher = CryptoJS.AES.encrypt(cryptoji.message, cryptoji.key).toString();
-      var sliced = cypher.slice(10);//remove U2FsdGVkX1
-      cryptoji.cryptoji = '';
-      for (var i = 0; i < sliced.length; i++) {
-        var dec = sliced.codePointAt(i);
-        cryptoji.cryptoji = cryptoji.cryptoji + ctoji(dec);
-      }
+    cryptoji.last = 'encrypt';
+    var cypher = CryptoJS.AES.encrypt(cryptoji.message, cryptoji.key).toString();
+    var sliced = cypher.slice(10);//remove U2FsdGVkX1
+    cryptoji.cryptoji = '';
+    for (var i = 0; i < sliced.length; i++) {
+      var dec = sliced.codePointAt(i);
+      cryptoji.cryptoji = cryptoji.cryptoji + ctoji(dec);
     }
   },
   decrypt: function() {
-    if (cryptoji.cryptoji != cryptoji.xcryptoji || cryptoji.key != cryptoji.xkey ) {
-      cryptoji.last = 'decrypt'
-      cryptoji.xcryptoji = cryptoji.cryptoji;
-      cryptoji.xkey = cryptoji.key;
-      cryptoji.cryptoji.replace(/[0-9]/g, '');
-      cryptoji.message = '';
-      var cypher = 'U2FsdGVkX1';
-      try {
-        //build cyphertext
-        for (var i = 0; i < cryptoji.cryptoji.length/2; i++) {
-          var dec = cryptoji.cryptoji.codePointAt(i * 2);
-          cypher = cypher + jitoc(dec);
-        }
-        //decrypt
-        var bytes  = CryptoJS.AES.decrypt(cypher, cryptoji.key);
-        cryptoji.message = bytes.toString(CryptoJS.enc.Utf8);
-      } catch (error) {
-        cryptoji.message = '';
+    cryptoji.last = 'decrypt';
+    cryptoji.cryptoji.replace(/[0-9]/g, '');
+    cryptoji.message = '';
+    var cypher = 'U2FsdGVkX1';
+    try {
+      //build cyphertext
+      for (var i = 0; i < cryptoji.cryptoji.length/2; i++) {
+        var dec = cryptoji.cryptoji.codePointAt(i * 2);
+        cypher = cypher + jitoc(dec);
       }
+      //decrypt
+      var bytes  = CryptoJS.AES.decrypt(cypher, cryptoji.key);
+      cryptoji.message = bytes.toString(CryptoJS.enc.Utf8);
+    } catch (error) {
+      cryptoji.message = '';
     }
   },
   ncrypt: function() {
@@ -138,11 +127,8 @@ var cryptoji = {
   },
   clear: function() {
     cryptoji.message = '';
-    cryptoji.xmessage = '';
     cryptoji.key = '';
-    cryptoji.xkey = '';
     cryptoji.cryptoji = '';
-    cryptoji.xcryptoji = '';
     cryptoji.last = 'encrypt';
   }
 }
