@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --color-primary: #ce00ce;
   --color-c2: #b21dcb;
   --color-c3: #8c44c7;
@@ -7,4 +8,21 @@
   --color-c6: #3b9ac0;
   --color-c7: #1abebd;
   --color-accent: #00d8ba;
+
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-text: #1a1a1a;
+  --color-shadow: #d8a8ff;
+  --color-shadow-focus: #c884ff;
+  --color-link: var(--color-primary);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #121218;
+  --color-surface: #1b1b24;
+  --color-text: #e8e6f0;
+  --color-shadow: #4a236b;
+  --color-shadow-focus: #7b3ab5;
+  --color-link: #e066ff;
 }

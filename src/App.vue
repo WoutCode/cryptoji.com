@@ -1,13 +1,24 @@
 <template>
   <div id="app">
-    <div class="logo c1">c</div>
-    <div class="logo c2">r</div>
-    <div class="logo c3">y</div>
-    <div class="logo c4">p</div>
-    <div class="logo c5">t</div>
-    <div class="logo c6">o</div>
-    <div class="logo c7">j</div>
-    <div class="logo c8">i</div>
+    <div id="header">
+      <div>
+        <div class="logo c1">c</div>
+        <div class="logo c2">r</div>
+        <div class="logo c3">y</div>
+        <div class="logo c4">p</div>
+        <div class="logo c5">t</div>
+        <div class="logo c6">o</div>
+        <div class="logo c7">j</div>
+        <div class="logo c8">i</div>
+      </div>
+      <button
+        id="theme-toggle"
+        type="button"
+        class="btn"
+        :aria-pressed="darkMode"
+        @click="toggleTheme()"
+      >{{ darkMode ? '☀️ light' : '🌙 dark' }}</button>
+    </div>
 
     <div id="subtitle">encrypted emoji</div>
 
@@ -47,8 +58,12 @@ export default {
     return {
       sot: this.$root.$data,
       copytext: 'copy',
-      copyTimer: null
+      copyTimer: null,
+      darkMode: false
     }
+  },
+  created: function() {
+    this.initTheme();
   },
   beforeDestroy: function() {
     if (this.copyTimer) {
@@ -56,6 +71,32 @@ export default {
     }
   },
   methods: {
+    initTheme: function() {
+      var saved = null;
+      try {
+        saved = window.localStorage.getItem('cryptoji-theme');
+      } catch (e) {
+        saved = null;
+      }
+      if (saved === 'dark' || saved === 'light') {
+        this.darkMode = saved === 'dark';
+      } else if (window.matchMedia) {
+        this.darkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      }
+      this.applyTheme();
+    },
+    applyTheme: function() {
+      document.documentElement.setAttribute('data-theme', this.darkMode ? 'dark' : 'light');
+    },
+    toggleTheme: function() {
+      this.darkMode = !this.darkMode;
+      this.applyTheme();
+      try {
+        window.localStorage.setItem('cryptoji-theme', this.darkMode ? 'dark' : 'light');
+      } catch (e) {
+        // ignore storage errors in restricted environments
+      }
+    },
     encrypt: function() {
       this.sot.encrypt();
     },
@@ -114,6 +155,9 @@ export default {
 
 body {
   margin: 20px;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 #app {
@@ -122,6 +166,22 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-size: 20px;
+}
+
+#header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+#theme-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-weight: inherit;
+  font-size: 20px;
+  color: inherit;
 }
 
 .logo {
@@ -187,7 +247,7 @@ input:focus, textarea:focus {
   border: 2px solid var(--color-accent);
   border-image: linear-gradient(to right, var(--color-accent) 0%, var(--color-primary) 100%);
   border-image-slice: 1;
-  box-shadow: 2px 2px 0px 0px #c884ff;
+  box-shadow: 2px 2px 0px 0px var(--color-shadow-focus);
   padding: 9px;
 }
 
@@ -195,14 +255,17 @@ textarea, input {
   box-shadow: none;
   -webkit-appearance: none;
   border: 1px solid var(--color-c6);
+  background-color: var(--color-surface);
+  color: var(--color-text);
   font-family: 'Montserrat', sans-serif;
   font-weight: 300;
-  caret-color: #ce00ce;
+  caret-color: var(--color-primary);
   font-size: 20px;
   border-radius: 0;
   box-sizing: border-box;
-  box-shadow: 2px 2px 0px 0px #d8a8ff;
+  box-shadow: 2px 2px 0px 0px var(--color-shadow);
   padding: 10px;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
 textarea {
@@ -220,7 +283,7 @@ input {
   text-decoration: underline;
   display: inline-block;
   cursor: pointer;
-  color: var(--color-primary);
+  color: var(--color-link);
   margin: 20px 32px 0 0;
 }
 

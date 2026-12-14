@@ -22,6 +22,15 @@
     <meta name="twitter:description" content="Cryptoji uses AES-256 to encrypt messages into emoji, known as cryptoji.  Only those who possess the secret key can decrypt the cryptoji.">
     <meta name="twitter:image" content="https://cryptoji.com/social.png">
     <meta name="twitter:card" content="summary_large_image">
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('cryptoji-theme');
+          var dark = saved ? saved === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        } catch (e) {}
+      })();
+    </script>
 
   </head>
   <body>
