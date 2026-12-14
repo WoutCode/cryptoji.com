@@ -24,14 +24,32 @@
 
     <label for="message" class="label">✍️ message</label>
     <div id="clear" class="label btn" @click="clear()">clear</div>
-    <textarea id="message" v-model="sot.message" @input="encrypt()"></textarea>
+    <textarea id="message" :value="sot.message" @input="onMessageInput($event)"></textarea>
 
     <label for="key" class="label">🔑 secret key (optional)</label>
-    <input type="text" id="key" v-model="sot.key" @input="ncrypt()">
+    <input
+      type="text"
+      id="key"
+      autocomplete="off"
+      autocorrect="off"
+      autocapitalize="off"
+      spellcheck="false"
+      :value="sot.key"
+      @input="onKeyInput($event)"
+    >
 
     <label for="cryptoji" class="label">🤓 cryptoji</label>
     <div id="copy" class="label btn" @click="copy()"> {{ copytext }} </div>
-    <textarea v-model="sot.cryptoji" @input="decrypt()" id="cryptoji" ref="cryptoji"></textarea>
+    <textarea
+      id="cryptoji"
+      ref="cryptoji"
+      autocomplete="off"
+      autocorrect="off"
+      autocapitalize="off"
+      spellcheck="false"
+      :value="sot.cryptoji"
+      @input="onCryptojiInput($event)"
+    ></textarea>
 
     <about id="about" class="outer"/>
 
@@ -97,16 +115,34 @@ export default {
         // ignore storage errors in restricted environments
       }
     },
-    encrypt: function() {
+    onMessageInput: function(event) {
+      var val = event.target.value;
+      if (val === this.sot.message) {
+        return;
+      }
+      this.sot.message = val;
       this.sot.encrypt();
     },
-    decrypt: function() {
-      this.sot.decrypt();
-    },
-    ncrypt: function() {
+    onKeyInput: function(event) {
+      var val = event.target.value;
+      if (val === this.sot.key) {
+        return;
+      }
+      this.sot.key = val;
       this.sot.ncrypt();
     },
+    onCryptojiInput: function(event) {
+      var val = event.target.value;
+      if (val === this.sot.cryptoji) {
+        return;
+      }
+      this.sot.cryptoji = val;
+      this.sot.decrypt();
+    },
     clear: function() {
+      if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
       this.sot.clear();
       if (this.copyTimer) {
         clearTimeout(this.copyTimer);
