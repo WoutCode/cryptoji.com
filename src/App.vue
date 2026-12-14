@@ -20,7 +20,7 @@
 
     <label for="cryptoji" class="label">🤓 cryptoji</label>
     <div id="copy" class="label btn" @click="copy()"> {{ copytext }} </div>
-    <textarea v-model.trim="sot.cryptoji" @input="decrypt()" id="cryptoji" ref="cryptoji"></textarea>
+    <textarea v-model="sot.cryptoji" @input="decrypt()" id="cryptoji" ref="cryptoji"></textarea>
 
     <about id="about" class="outer"/>
 

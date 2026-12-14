@@ -45,43 +45,43 @@ function ctoji(dec) { //map ascii printable characters to specific emoji faces
 }
 
 function jitoc(dec) {
-  if (dec == 128169) {
-    return (String.fromCodePoint(32));
+  if (dec === 128169) {
+    return String.fromCodePoint(32);
   }
-  else if (dec == 129488) {
-    return (String.fromCodePoint(33));
+  else if (dec === 129488) {
+    return String.fromCodePoint(33);
   }
-  else if (dec == 129402) {
-    return (String.fromCodePoint(34));
+  else if (dec === 129402) {
+    return String.fromCodePoint(34);
   }
-  else if (dec == 129400) {
-    return (String.fromCodePoint(35));
+  else if (dec === 129400) {
+    return String.fromCodePoint(35);
   }
-  else if (dec == 129303) {
-    return (String.fromCodePoint(36));
+  else if (dec === 129303) {
+    return String.fromCodePoint(36);
   }
-  else if (dec >= 129392) {
-    return (String.fromCodePoint(dec - 129271));
+  else if (dec >= 129392 && dec <= 129397) {
+    return String.fromCodePoint(dec - 129271);
   }
-  else if (dec >= 129319) {
-    return (String.fromCodePoint(dec - 129207));
+  else if (dec >= 129319 && dec <= 129327) {
+    return String.fromCodePoint(dec - 129207);
   }
-  else if (dec >= 129312) {
-    return (String.fromCodePoint(dec - 129206));
+  else if (dec >= 129312 && dec <= 129317) {
+    return String.fromCodePoint(dec - 129206);
   }
-  else if (dec >= 129296) {
-    return (String.fromCodePoint(dec - 129252));
+  else if (dec >= 129296 && dec <= 129301) {
+    return String.fromCodePoint(dec - 129252);
   }
-  else if (dec >= 128584) {
-    return (String.fromCodePoint(dec - 128547));
+  else if (dec >= 128584 && dec <= 128586) {
+    return String.fromCodePoint(dec - 128547);
   }
-  else if (dec >= 128577) {
-    return (String.fromCodePoint(dec - 128537));
+  else if (dec >= 128577 && dec <= 128580) {
+    return String.fromCodePoint(dec - 128537);
   }
-  else {
-    return (String.fromCodePoint(dec - 128462));
+  else if (dec >= 128512 && dec <= 128567) {
+    return String.fromCodePoint(dec - 128462);
   }
-
+  return null;
 }
 
 var cryptoji = {
@@ -101,14 +101,21 @@ var cryptoji = {
   },
   decrypt: function() {
     cryptoji.last = 'decrypt';
-    cryptoji.cryptoji.replace(/[0-9]/g, '');
     cryptoji.message = '';
+    var cleaned = cryptoji.cryptoji.replace(/\s+/g, '');
+    if (!cleaned) {
+      return;
+    }
     var cypher = 'U2FsdGVkX1';
     try {
       //build cyphertext
-      for (var i = 0; i < cryptoji.cryptoji.length/2; i++) {
-        var dec = cryptoji.cryptoji.codePointAt(i * 2);
-        cypher = cypher + jitoc(dec);
+      for (const ch of cleaned) {
+        var ascii = jitoc(ch.codePointAt(0));
+        if (ascii === null) {
+          cryptoji.message = '';
+          return;
+        }
+        cypher = cypher + ascii;
       }
       //decrypt
       var bytes  = CryptoJS.AES.decrypt(cypher, cryptoji.key);
